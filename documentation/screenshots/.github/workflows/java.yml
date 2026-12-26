@@ -1,0 +1,39 @@
+
+name: Java Electricity Billing System
+
+on:
+  push:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Compile Java Program
+        run: javac -d out src/ElectricityBilling.java
+
+      - name: Run Electricity Billing System
+        run: |
+          java -cp out ElectricityBilling <<EOF
+          C101
+          Arun
+          1000
+          1150
+          EOF
+
+      - name: Upload Billing Records
+        uses: actions/upload-artifact@v4
+        with:
+          name: electricity-billing-records
+          path: bills.csv
