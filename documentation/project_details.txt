@@ -1,0 +1,19 @@
+
+PROJECT TITLE: Electricity Billing System
+
+PROGRAMMING LANGUAGE: Java
+
+PROJECT DESCRIPTION:
+A simple application to calculate electricity
+bills using customer meter readings.
+
+MODULES:
+1. Customer Details
+2. Meter Reading
+3. Unit Calculation
+4. Bill Calculation
+5. Bill Record Storage
+
+CONCLUSION:
+The project helps automate basic electricity
+bill calculations using Java.
